@@ -1,0 +1,104 @@
+# PulseCode AI Agent Rules
+# https://pulsecode.ai/docs/rules
+
+# Project Information
+project:
+  name: "PulseCode AI IDE"
+  type: "vscode-extension"
+  language: "typescript"
+  framework: "vscode-extension-api"
+
+# Coding Standards
+style:
+  indent: 2
+  quotes: "single"
+  semicolons: true
+  maxLineLength: 100
+  trailingCommas: "es5"
+  
+# Testing Requirements
+testing:
+  framework: "jest"
+  coverage: 80
+  runBeforeCommit: true
+  
+# Agent Behavior
+agent:
+  autoApproveFiles: false
+  allowTerminalCommands: true
+  maxAutonomousSteps: 15
+  confirmDestructiveActions: true
+  autonomousMode: false
+  
+# Context Preferences
+context:
+  includeRelatedFiles: true
+  includeGitHistory: true
+  includeDiagnostics: true
+  maxContextFiles: 10
+  includeOpenTabs: true
+  
+# Custom Instructions
+instructions:
+  - "Always use TypeScript strict mode and proper type annotations"
+  - "Follow VS Code extension development best practices"
+  - "Use async/await for all asynchronous operations"
+  - "Implement proper error handling with try-catch blocks"
+  - "Add JSDoc comments for all public APIs and complex functions"
+  - "Use meaningful variable and function names"
+  - "Prefer functional programming patterns where appropriate"
+  - "Always validate user input before processing"
+  - "Use VS Code's workspace API for file operations"
+  - "Implement proper resource cleanup in dispose methods"
+  - "Use EventEmitter for event-driven architecture"
+  - "Follow the existing codebase patterns and conventions"
+  - "Test all agent tools before deployment"
+  - "Provide clear user feedback for all operations"
+  - "Use status bar items for important connection status"
+  - "Implement proper session persistence"
+  - "Handle network errors gracefully with retry logic"
+  - "Use webview for complex UI interactions"
+  - "Implement proper security for tool execution"
+  - "Always show thinking process before executing actions"
+  - "Break complex tasks into smaller, manageable steps"
+  - "Verify results before marking tasks as complete"
+
+# Tool Permissions
+toolPermissions:
+  read_file: "auto"
+  write_file: "confirm"
+  edit_file: "confirm"
+  delete_file: "confirm"
+  execute_command: "confirm"
+  search_files: "auto"
+  list_directory: "auto"
+  run_tests: "auto"
+  git_operations: "confirm"
+  browser_automation: "confirm"
+
+# Security Guidelines
+security:
+  neverAllowCommands:
+    - "rm -rf"
+    - "format"
+    - "del /f /s /q"
+    - "sudo rm"
+  alwaysConfirmCommands:
+    - "git push"
+    - "npm publish"
+    - "docker push"
+  sandboxCommands: true
+
+# Performance Guidelines
+performance:
+  maxFileSize: 1048576  # 1MB
+  maxSearchResults: 100
+  commandTimeout: 30000  # 30 seconds
+  maxConcurrentOperations: 3
+
+# Integration Rules
+integration:
+  respectVscodeSettings: true
+  useWorkspaceFolders: true
+  honorGitIgnore: true
+  followExtensionGuidelines: true

@@ -1,0 +1,68 @@
+{
+	"nameShort": "PulseCode",
+	"nameLong": "PulseCode AI",
+	"applicationName": "pulsecode",
+	"dataFolderName": ".pulsecode",
+	"win32MutexName": "pulsecodeai",
+	"licenseName": "MIT",
+	"licenseUrl": "https://github.com/SriAkhilSJ/STARTUPpulse/blob/main/LICENSE",
+	"serverLicenseUrl": "https://github.com/SriAkhilSJ/STARTUPpulse/blob/main/LICENSE",
+	"serverGreeting": [],
+	"serverLicense": [],
+	"serverLicensePrompt": "",
+	"serverApplicationName": "pulsecode-server",
+	"serverDataFolderName": ".pulsecode-server",
+	"tunnelApplicationName": "pulsecode-tunnel",
+	"win32DirName": "PulseCode AI",
+	"win32NameVersion": "PulseCode AI",
+	"win32RegValueName": "PulseCodeAI",
+	"win32x64AppId": "{{2C5F5A2A-8B7E-4F9A-9D8E-1A2B3C4D5E6F}",
+	"win32arm64AppId": "{{3D6E7F8B-9012-4A3B-9C4D-5E6F7081920A}",
+	"win32x64UserAppId": "{{4E7G8H9I-0123-4B5C-9D6E-7F8091A2B3C4}",
+	"win32arm64UserAppId": "{{5F8H9I01-2345-4C6D-9E7F-8091A2B3C4D5}",
+	"win32AppUserModelId": "PulseCodeAI.PulseCodeAI",
+	"win32ShellNameShort": "PulseCode AI",
+	"win32TunnelServiceMutex": "pulsecode-tunnelservice",
+	"win32TunnelMutex": "pulsecode-tunnel",
+	"darwinBundleIdentifier": "ai.pulsecode.app",
+	"darwinProfileUUID": "A1B2C3D4-E5F6-7890-ABCD-EF1234567890",
+	"darwinProfilePayloadUUID": "B2C3D4E5-F6A7-8901-BCDE-F12345678901",
+	"linuxIconName": "pulsecode",
+	"licenseFileName": "LICENSE.txt",
+	"reportIssueUrl": "https://github.com/SriAkhilSJ/STARTUPpulse/issues",
+	"nodejsRepository": "https://nodejs.org",
+	"urlProtocol": "pulsecode",
+	"webviewContentExternalBaseUrlTemplate": "https://{{uuid}}.vscode-cdn.net/insiders/ef65ac1ba57f57f2a3961bfe94aa20481caca4c6/out/vs/workbench/contrib/webview/browser/pre/",
+	"builtInExtensions": [
+		{
+			"name": "pulse-code",
+			"path": "extensions/pulse-code",
+			"version": "7.2.42"
+		}
+	],
+	"extensionsGallery": {
+		"serviceUrl": "https://open-vsx.org/vscode/gallery",
+		"itemUrl": "https://open-vsx.org/vscode/item",
+		"resourceDownloadUrl": "https://open-vsx.org/vscode/resource"
+	},
+	"linkProtectionTrustedDomains": [
+		"https://open-vsx.org"
+	],
+	"extensionEnabledApiProposals": {
+		"github.copilot-chat": [],
+		"pulsecodeai.pulse-code": []
+	},
+	"configurationDefaults": {
+		"pulse-code.new.autocomplete.enableAutoTrigger": true,
+		"pulse-code.new.autocomplete.model": "mistralai/codestral-2508",
+		"pulse-code.new.model.modelID": "pulse-auto/free",
+		"workbench.secondarySideBar.defaultVisibility": "visible",
+		"chat.experimental.enabled": false,
+		"workbench.chat.experimental.showWelcomeView": false,
+		"github.copilot.chat.enabled": false,
+		"github.copilot.editor.enableAutoCompletions": false
+	},
+	"chatExperimental": {
+		"disableChat": false
+	}
+}

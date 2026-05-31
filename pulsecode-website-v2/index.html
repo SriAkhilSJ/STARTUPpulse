@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PulseCode AI — The AI IDE That Thinks Ahead</title>
+  <meta name="description" content="PulseCode AI is a next-generation autonomous AI IDE. Build, test, and ship any software — web, mobile, desktop, API — with an AI agent that understands your entire codebase.">
+  <link rel="icon" type="image/svg+xml" href="assets/pulsecodelogo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Floating Particles Background -->
+  <div class="particles" id="particles"></div>
+
+  <!-- Gradient Orbs -->
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <!-- Navigation -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="#" class="logo">
+        <img src="assets/pulsecodelogo.png" alt="PulseCode" class="logo-img">
+        <span class="logo-text">PulseCode</span>
+      </a>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#download">Download</a>
+        <a href="#docs">Docs</a>
+      </div>
+      <div class="nav-actions">
+        <button class="btn btn-ghost" id="nav-login">Login</button>
+        <a href="#download" class="btn btn-primary btn-nav">Download Free</a>
+      </div>
+      <button class="mobile-menu-btn" id="mobile-menu-btn">
+        <i data-lucide="menu"></i>
+      </button>
+    </div>
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobile-menu">
+      <a href="#features">Features</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#download">Download</a>
+      <a href="#docs">Docs</a>
+      <button class="btn btn-ghost" id="mobile-login">Login</button>
+      <a href="#download" class="btn btn-primary">Download Free</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-inner">
+      <!-- Badge -->
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        <span>PulseCode v1.0 — Now in Public Beta</span>
+      </div>
+
+      <!-- Heading -->
+      <h1 class="hero-title">
+        Code faster than<br>
+        <span class="gradient-text">you can think</span>
+      </h1>
+
+      <!-- Subheading -->
+      <p class="hero-subtitle">
+        PulseCode's native AI agent understands your entire codebase — not just the file.
+        Build, test, and ship any software. Web, mobile, desktop, API — all from natural language.
+      </p>
+
+      <!-- CTAs -->
+      <div class="hero-ctas">
+        <a href="#download" class="btn btn-primary btn-lg">
+          <i data-lucide="download"></i>
+          Download Free
+          <span class="btn-note">macOS, Windows, Linux</span>
+        </a>
+        <button class="btn btn-ghost btn-lg" id="hero-login">
+          <i data-lucide="shield-check"></i>
+          Sign in with Portal
+        </button>
+      </div>
+
+      <!-- Pulse Waveform -->
+      <!-- Pulse Waveform - Animated -->
+      <div class="waveform-container">
+        <svg class="waveform" viewBox="0 0 800 120" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="pulseGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#39ff14" />
+              <stop offset="50%" stop-color="#00d4ff" />
+              <stop offset="100%" stop-color="#b44fff" />
+            </linearGradient>
+            <filter id="glow">
+              <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+              <feMerge>
+                <feMergeNode in="coloredBlur"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+          </defs>
+          <!-- Glow layer -->
+          <path d="M 0 60 L 100 60 L 120 60 L 140 30 L 160 90 L 180 10 L 200 60 L 250 60 L 270 55 L 290 65 L 310 60 L 400 60 L 420 50 L 440 70 L 460 20 L 480 100 L 500 60 L 600 60 L 620 55 L 640 65 L 660 60 L 800 60"
+                stroke="url(#pulseGradient)" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.3" filter="url(#glow)" />
+          <!-- Main line -->
+          <path class="waveform-animated" d="M 0 60 L 100 60 L 120 60 L 140 30 L 160 90 L 180 10 L 200 60 L 250 60 L 270 55 L 290 65 L 310 60 L 400 60 L 420 50 L 440 70 L 460 20 L 480 100 L 500 60 L 600 60 L 620 55 L 640 65 L 660 60 L 800 60"
+                stroke="url(#pulseGradient)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)">
+            <animate attributeName="stroke-dashoffset" from="0" to="-200" dur="3s" repeatCount="indefinite" />
+          </path>
+          <!-- Animated dot -->
+          <circle r="5" fill="#39ff14" filter="url(#glow)">
+            <animateMotion dur="3s" repeatCount="indefinite"
+              path="M 0 60 L 100 60 L 120 60 L 140 30 L 160 90 L 180 10 L 200 60 L 250 60 L 270 55 L 290 65 L 310 60 L 400 60 L 420 50 L 440 70 L 460 20 L 480 100 L 500 60 L 600 60 L 620 55 L 640 65 L 660 60 L 800 60" />
+          </circle>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- IDE Preview -->
+  <section class="ide-preview-section">
+    <div class="ide-preview-inner">
+      <div class="ide-window">
+        <div class="ide-titlebar">
+          <div class="ide-dots">
+            <span class="dot dot-red"></span>
+            <span class="dot dot-yellow"></span>
+            <span class="dot dot-green"></span>
+          </div>
+          <span class="ide-title">pulsecode-workspace — src/index.ts</span>
+          <div class="ide-actions">
+            <i data-lucide="maximize-2"></i>
+          </div>
+        </div>
+        <div class="ide-body">
+          <div class="ide-sidebar">
+            <div class="sidebar-item active"><i data-lucide="file-code"></i> index.ts</div>
+            <div class="sidebar-item"><i data-lucide="file-code"></i> App.tsx</div>
+            <div class="sidebar-item"><i data-lucide="file-code"></i> server.py</div>
+            <div class="sidebar-item"><i data-lucide="database"></i> schema.sql</div>
+            <div class="sidebar-item"><i data-lucide="settings"></i> config.json</div>
+          </div>
+          <div class="ide-editor">
+            <div class="editor-tabs">
+              <span class="tab active">index.ts</span>
+              <span class="tab">App.tsx</span>
+            </div>
+            <div class="editor-content">
+              <div class="line-numbers">
+                <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
+                <span>6</span><span>7</span><span>8</span><span>9</span><span>10</span>
+                <span>11</span><span>12</span><span>13</span><span>14</span><span>15</span>
+              </div>
+              <div class="code-lines">
+                <span class="line"><span class="kw">import</span> { PulseCode } <span class="kw">from</span> <span class="str">'@pulsecode/sdk'</span>;</span>
+                <span class="line"></span>
+                <span class="line"><span class="kw">const</span> ai = <span class="fn">PulseCode</span>.<span class="fn">init</span>({</span>
+                <span class="line">  <span class="prop">mode</span>: <span class="str">'autonomous'</span>,</span>
+                <span class="line">  <span class="prop">workspace</span>: <span class="str">'./my-project'</span></span>
+                <span class="line">});</span>
+                <span class="line"></span>
+                <span class="line"><span class="cmt">// AI agent builds, tests, and iterates</span></span>
+                <span class="line"><span class="kw">await</span> ai.<span class="fn">build</span>(<span class="str">'React todo app with tests'</span>);</span>
+                <span class="line"></span>
+                <span class="line"><span class="cmt">// Agent runs tests, fixes failures, repeats</span></span>
+                <span class="line"><span class="kw">await</span> ai.<span class="fn">test</span>();</span>
+                <span class="line"><span class="kw">await</span> ai.<span class="fn">deploy</span>(<span class="str">'vercel'</span>);</span>
+                <span class="line"></span>
+                <span class="line"><span class="cmt">// ✓ All tests passed. Deployed to production.</span></span>
+              </div>
+            </div>
+          </div>
+          <div class="ide-panel">
+            <div class="panel-header">
+              <span class="panel-title">PulseCode Agent</span>
+              <span class="status-dot"></span>
+            </div>
+            <div class="panel-content">
+              <div class="agent-message">
+                <div class="agent-avatar"><i data-lucide="bot"></i></div>
+                <div class="agent-text">
+                  <p>I've created a React todo app with:</p>
+                  <ul>
+                    <li>✓ TypeScript + Vite setup</li>
+                    <li>✓ 12 passing tests (Jest)</li>
+                    <li>✓ Responsive UI with animations</li>
+                    <li>✓ Deployed to Vercel</li>
+                  </ul>
+                  <p class="agent-time">Completed in 2m 34s</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Social Proof -->
+  <section class="social-proof">
+    <p class="proof-label">Trusted by developers at</p>
+    <div class="proof-logos">
+      <span>OpenAI</span>
+      <span>Stripe</span>
+      <span>NVIDIA</span>
+      <span>GitHub</span>
+      <span>Meta</span>
+      <span>Vercel</span>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section id="features" class="features-section">
+    <div class="section-inner">
+      <div class="section-header">
+        <h2 class="section-title">
+          Built for <span class="gradient-text">flow state</span>
+        </h2>
+        <p class="section-subtitle">
+          Every feature designed to keep you in the zone. No context switching, no interruptions — just pure coding velocity.
+        </p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon green">
+            <i data-lucide="brain"></i>
+          </div>
+          <h3>Codebase Understanding</h3>
+          <p>Semantic search and deep indexing across your entire workspace. PulseCode understands context at any scale.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon blue">
+            <i data-lucide="zap"></i>
+          </div>
+          <h3>Autonomous Agent</h3>
+          <p>Delegate entire projects in natural language. The agent plans, codes, tests, and iterates — autonomously.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon purple">
+            <i data-lucide="sparkles"></i>
+          </div>
+          <h3>Tab Autocomplete</h3>
+          <p>Magically accurate predictions powered by specialized models. Complete entire files with a single keystroke.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon green">
+            <i data-lucide="globe"></i>
+          </div>
+          <h3>Any Platform</h3>
+          <p>Web apps, mobile (iOS/Android), desktop (Electron/Tauri), APIs, CLI tools — all from the same IDE.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon blue">
+            <i data-lucide="git-branch"></i>
+          </div>
+          <h3>Multi-Workspace</h3>
+          <p>Manage multiple projects with shared context. Switch between codebases without losing AI understanding.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon purple">
+            <i data-lucide="lock"></i>
+          </div>
+          <h3>Enterprise Security</h3>
+          <p>SOC 2 certified with end-to-end encryption. Your code never leaves your infrastructure unless you allow it.</p>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-row">
+        <div class="stat">
+          <div class="stat-value">70M+</div>
+          <div class="stat-label">Daily lines of AI-generated code</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value">1M+</div>
+          <div class="stat-label">Active developers worldwide</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value">94%</div>
+          <div class="stat-label">Code written with AI assistance</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="how-it-works">
+    <div class="section-inner">
+      <div class="section-header">
+        <h2 class="section-title">How <span class="gradient-text">PulseCode</span> Works</h2>
+        <p class="section-subtitle">From idea to production in minutes, not days.</p>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-number">1</div>
+          <div class="step-content">
+            <h3>Describe Your Goal</h3>
+            <p>Type what you want to build in natural language. "Build a React todo app with tests and deploy to Vercel."</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">2</div>
+          <div class="step-content">
+            <h3>Agent Plans & Builds</h3>
+            <p>PulseCode creates a project scaffold, writes code, installs dependencies, and configures your toolchain.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">3</div>
+          <div class="step-content">
+            <h3>Tests & Iterates</h3>
+            <p>The agent runs tests, catches errors, fixes failures, and repeats — until everything passes.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">4</div>
+          <div class="step-content">
+            <h3>Ship to Production</h3>
+            <p>One command to deploy. Vercel, AWS, Docker, GitHub Pages — PulseCode handles the pipeline.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Section -->
+  <section id="pricing" class="pricing-section">
+    <div class="section-inner">
+      <div class="section-header">
+        <h2 class="section-title">Simple, <span class="gradient-text">transparent</span> pricing</h2>
+        <p class="section-subtitle">Start free and scale as you grow. No hidden fees, cancel anytime.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="pricing-card">
+          <div class="pricing-icon"><i data-lucide="zap"></i></div>
+          <h3>Free</h3>
+          <p class="pricing-desc">Perfect for getting started</p>
+          <div class="pricing-price">$0 <span>/ forever</span></div>
+          <ul class="pricing-features">
+            <li><i data-lucide="check"></i> 50 AI requests per day</li>
+            <li><i data-lucide="check"></i> 1 workspace</li>
+            <li><i data-lucide="check"></i> Basic code completion</li>
+            <li><i data-lucide="check"></i> Community support</li>
+            <li><i data-lucide="check"></i> GitHub integration</li>
+          </ul>
+          <a href="#download" class="btn btn-outline">Start Free</a>
+        </div>
+
+        <div class="pricing-card highlighted">
+          <div class="pricing-badge">MOST POPULAR</div>
+          <div class="pricing-icon"><i data-lucide="crown"></i></div>
+          <h3>Pro</h3>
+          <p class="pricing-desc">For professional developers</p>
+          <div class="pricing-price">$20 <span>/ month</span></div>
+          <ul class="pricing-features">
+            <li><i data-lucide="check"></i> Unlimited AI requests</li>
+            <li><i data-lucide="check"></i> Unlimited workspaces</li>
+            <li><i data-lucide="check"></i> All AI models (GPT-4, Claude, etc)</li>
+            <li><i data-lucide="check"></i> Priority support</li>
+            <li><i data-lucide="check"></i> Advanced debugging</li>
+            <li><i data-lucide="check"></i> Custom themes</li>
+            <li><i data-lucide="check"></i> Offline mode</li>
+          </ul>
+          <a href="#download" class="btn btn-primary">Start Pro Trial</a>
+        </div>
+
+        <div class="pricing-card">
+          <div class="pricing-icon"><i data-lucide="users"></i></div>
+          <h3>Teams</h3>
+          <p class="pricing-desc">Built for collaboration</p>
+          <div class="pricing-price">$40 <span>/ seat/month</span></div>
+          <ul class="pricing-features">
+            <li><i data-lucide="check"></i> Everything in Pro</li>
+            <li><i data-lucide="check"></i> Shared workspace context</li>
+            <li><i data-lucide="check"></i> Admin dashboard</li>
+            <li><i data-lucide="check"></i> SSO authentication</li>
+            <li><i data-lucide="check"></i> Team analytics</li>
+            <li><i data-lucide="check"></i> Dedicated support</li>
+          </ul>
+          <a href="#" class="btn btn-outline">Contact Sales</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Download Section -->
+  <section id="download" class="download-section">
+    <div class="section-inner">
+      <div class="section-header">
+        <h2 class="section-title">Download <span class="gradient-text">PulseCode</span></h2>
+        <p class="section-subtitle">Available for macOS, Windows, and Linux. Start coding with AI in seconds.</p>
+      </div>
+
+      <div class="download-platforms">
+        <button class="platform-btn active" data-os="mac">
+          <i data-lucide="apple"></i>
+          <span class="platform-name">macOS</span>
+          <span class="platform-note">Intel & Apple Silicon</span>
+          <span class="platform-ext">.dmg</span>
+        </button>
+        <button class="platform-btn" data-os="windows">
+          <i data-lucide="monitor"></i>
+          <span class="platform-name">Windows</span>
+          <span class="platform-note">Windows 10+</span>
+          <span class="platform-ext">.exe</span>
+        </button>
+        <button class="platform-btn" data-os="linux">
+          <i data-lucide="monitor"></i>
+          <span class="platform-name">Linux</span>
+          <span class="platform-note">Ubuntu, Debian, Fedora</span>
+          <span class="platform-ext">.AppImage</span>
+        </button>
+      </div>
+
+      <div class="download-cta">
+        <button class="btn btn-primary btn-xl">
+          <i data-lucide="download"></i>
+          Download for <span id="download-os-name">macOS</span>
+          <span class="btn-note">Free</span>
+        </button>
+        <p class="download-note">Version 1.0.0 • 200MB • Updated May 20, 2026</p>
+        <div class="download-badges">
+          <span>✓ No credit card required</span>
+          <span>✓ Free forever plan</span>
+          <span>✓ Cancel anytime</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <img src="assets/pulsecodelogo.png" alt="PulseCode" class="footer-logo">
+          <p>The AI IDE that thinks ahead. Build, test, and ship any software with an autonomous AI agent.</p>
+        </div>
+        <div class="footer-links-col">
+          <h4>Product</h4>
+          <a href="#features">Features</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#download">Download</a>
+          <a href="#">Changelog</a>
+        </div>
+        <div class="footer-links-col">
+          <h4>Resources</h4>
+          <a href="#docs">Documentation</a>
+          <a href="#">API Reference</a>
+          <a href="#">Blog</a>
+          <a href="#">Community</a>
+        </div>
+        <div class="footer-links-col">
+          <h4>Company</h4>
+          <a href="#">About</a>
+          <a href="#">Careers</a>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 PulseCode AI. All rights reserved.</p>
+        <div class="footer-social">
+          <a href="#"><i data-lucide="github"></i></a>
+          <a href="#"><i data-lucide="twitter"></i></a>
+          <a href="#"><i data-lucide="message-circle"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Login Modal -->
+  <div class="modal-overlay" id="login-modal">
+    <div class="modal-backdrop"></div>
+    <div class="modal">
+      <button class="modal-close" id="modal-close">
+        <i data-lucide="x"></i>
+      </button>
+
+      <!-- Provider Selection -->
+      <div class="modal-content" id="auth-providers">
+        <div class="modal-header">
+          <img src="assets/pulsecodelogo.png" alt="PulseCode" class="modal-logo">
+          <h2>Welcome to PulseCode</h2>
+          <p>Sign in to sync your profile, workspaces, and AI credits.</p>
+        </div>
+        <div class="auth-buttons">
+          <button class="auth-btn" id="github-auth-btn">
+            <i data-lucide="github"></i> Sign in with GitHub
+          </button>
+          <button class="auth-btn" id="google-auth-btn">
+            <i data-lucide="mail"></i> Sign in with Google
+          </button>
+        </div>
+        <div class="auth-divider"><span>Secure Connection</span></div>
+        <p class="modal-cancel"><button id="modal-cancel">Cancel</button></p>
+      </div>
+
+      <!-- Loading State -->
+      <div class="modal-content hidden" id="auth-loading">
+        <div class="loading-spinner"></div>
+        <p>Connecting to auth provider...</p>
+      </div>
+
+      <!-- Success State -->
+      <div class="modal-content hidden" id="auth-success">
+        <div class="success-icon"><i data-lucide="check-circle"></i></div>
+        <h2>Authorization Successful</h2>
+        <p>Welcome back! You have successfully logged in.</p>
+        <button class="btn btn-primary" id="auth-done">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>lucide.createIcons();</script>
+</body>
+</html>
